@@ -1,10 +1,17 @@
 <html>
     <title>Voice Diary</title>
-    <head></head>
+    <head>
+        <link rel="stylesheet" href="voiceD.css">
+    </head>
     <body>
         <h1>Select Date</h1>
-        <input type="date" id="datePicker">
-        <h2 id="selectD"></h2>
+    <div id="dateLayout">
+        <button id="leftArrow">◀</button>
+        <input type="date" id="datePicker"> 
+        <button id="rightArrow">▶</button>
+    </div>
+    <button id="today">Today</button>
+        
         
        <h2>Recording:</h2>
        <div id="showAudioClips"></div>

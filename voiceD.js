@@ -3,20 +3,20 @@ const pauseBtn = document.getElementById("recordBtn1");
 const finishBtn = document.getElementById("recordBtn2");
 const div =document.getElementById("showAudioClips");
 const datePicker =document.getElementById("datePicker");
-const selectD =document.getElementById("selectD");
+const leftArrow =document.getElementById("leftArrow");
+const rightArrow =document.getElementById("rightArrow");
+const today=document.getElementById("today");
 
-let selectedDate = dateview(Date.now());//day string
-
-datePicker.value = dateview(Date.now());
+//renderClips call it to decide which clips to show; app's memory of the date
+let selectedDate = dateview(Date.now());//day string; 
+//it's what the user sees
+datePicker.value = dateview(Date.now());//default picker's time
 
 datePicker.addEventListener("change", (e)=>{
     selectedDate=datePicker.value;
-    //update heading text
-    selectD.textContent=datePicker.value;//it's already a string, no need formatting function
     renderClip();
-    console.log(selectD);
-   
 })
+
 //date formatter; expects a number; turning a number into date string
 function dateview(t){
     const dateObj=new Date(t);//t is a number from Date.now(); it creates a Date object
@@ -30,10 +30,6 @@ function dateview(t){
     
     return paddedY +"-"+paddedM +"-"+paddedD;
 }
-selectD.textContent=dateview(Date.now());
-
-
-
 
 let db =null;
 //indexedDB
@@ -177,3 +173,33 @@ function renderClip(){
         div.appendChild(deleteBtn);
     }
 }
+
+//later right/left arrow and today's button handler all call this
+function for3BtnHandler(dayString){
+    selectedDate =dayString;
+    datePicker.value =dayString;
+    renderClip();
+    if(selectedDate===dateview(Date.now())){
+        today.textContent="Today";
+        recordBtn.disabled =false;
+    }else{
+        today.textContent ="Back to Today";
+        recordBtn.disabled =true;
+    }
+}
+
+leftArrow.addEventListener("click", (e)=>{
+    const d= new Date(selectedDate+"T00:00");//date object
+    const str=dateview(d.setDate(d.getDate()-1)); //convert number into string
+    for3BtnHandler(str);
+})
+
+rightArrow.addEventListener("click", (e)=>{
+    const d= new Date(selectedDate+"T00:00");//date object; T00..to make time local
+    const str=dateview(d.setDate(d.getDate()+1));
+    for3BtnHandler(str);
+})
+
+today.addEventListener("click",(e)=>{
+    for3BtnHandler(dateview(Date.now()));
+})

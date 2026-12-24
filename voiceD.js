@@ -9,6 +9,7 @@ const today=document.getElementById("today");
 
 //renderClips call it to decide which clips to show; app's memory of the date
 let selectedDate = dateview(Date.now());//day string; 
+
 //it's what the user sees
 datePicker.value = dateview(Date.now());//default picker's time
 
@@ -33,16 +34,17 @@ function dateview(t){
 
 let db =null;
 //indexedDB
-const request = indexedDB.open("clipsDatabase",1);
+const request = indexedDB.open("clipsDatabase",2);//version upgrade for the phone
 //schema runs only the first time
 request.onupgradeneeded =(e)=>{
     db = request.result;
-    const store =db.createObjectStore("audioClips",{keyPath:"createdAt"});
+    if(!db.objectStoreNames.contains("audioClips")){
+        db.createObjectStore("audioClips",{keyPath:"createdAt"});
+    }//guard; for computer to not create a store that exist; 
 };
 //runs on every page load
 request.onsuccess =(e)=>{
     db =request.result;
-
     //second visit; page load and retrieve data from the disk/file
     const tx =db.transaction("audioClips","readonly");
     const store2 = tx.objectStore("audioClips");
